@@ -1,0 +1,183 @@
+cmake_minimum_required(VERSION 3.18)
+
+project(ccache LANGUAGES C CXX)
+if(MSVC)
+  enable_language(ASM_MASM)
+else()
+  enable_language(ASM)
+endif()
+set(CMAKE_PROJECT_DESCRIPTION "a fast C/C++ compiler cache")
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
+set(CMAKE_CXX_EXTENSIONS NO)
+
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED YES)
+set(CMAKE_C_EXTENSIONS NO)
+
+# Always export compile_commands.json since it's useful for many tools.
+set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+
+#
+# Minimum compiler requirements (fail gracefully instead of producing cryptic
+# C++ error messages)
+#
+
+if((CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 12)
+   OR (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10)
+   OR (CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10))
+  message(
+    FATAL_ERROR
+    "The compiler you are using is too old, sorry.\n"
+    "You need one listed here: https://ccache.dev/platform-compiler-language-support.html")
+endif()
+
+#
+# Settings
+#
+include(CcacheVersion)
+
+if(NOT DEFINED CCACHE_DEV_MODE)
+  if("${CCACHE_VERSION_ORIGIN}" STREQUAL git OR DEFINED ENV{CI})
+    set(CCACHE_DEV_MODE ON)
+  else()
+    set(CCACHE_DEV_MODE OFF)
+  endif()
+endif()
+message(STATUS "Ccache dev mode: ${CCACHE_DEV_MODE}")
+
+option(ENABLE_IPO "Enable interprocedural (link time, LTO) optimization" OFF)
+if(ENABLE_IPO AND NOT MINGW)
+  set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
+endif()
+
+include(Utils)
+include(CIBuildType)
+include(DefaultBuildType)
+include(UseFastestLinker)
+include(StaticLinkSupport)
+include(StandardSettings)
+include(StandardWarnings)
+include(EnableCcache)
+
+#
+# Configuration
+#
+
+option(REDIS_STORAGE_BACKEND "Enable Redis remote storage" ON)
+option(HTTP_STORAGE_BACKEND "Enable HTTP remote storage" ON)
+option(ENABLE_TESTING "Enable tests" ON)
+
+include(InstallDirs)
+include(GenerateConfigurationFile)
+include(GenerateVersionFile)
+include(Dependencies)
+
+#
+# Special flags
+#
+# Note: Cppcheck will scan everything after this point. zstd is above so it
+# doesn't get scanned.
+#
+include(CodeAnalysis)
+
+#
+# Source code
+#
+add_subdirectory(src/third_party)
+add_subdirectory(src/ccache)
+
+# Win32 version library
+if(WIN32)
+  add_library(ccache_win32_manifest OBJECT "${CMAKE_CURRENT_BINARY_DIR}/version.rc")
+  set_property(TARGET ccache_win32_manifest PROPERTY INCLUDE_DIRECTORIES "")
+endif()
+
+
+#
+# ccache executable
+#
+add_executable(ccache src/ccache/main.cpp)
+target_link_libraries(ccache PRIVATE standard_settings standard_warnings ccache_framework)
+if(WIN32)
+  if(MSVC)
+      target_link_options(ccache PUBLIC "/MANIFEST:NO")
+  endif()
+  target_link_libraries(ccache PRIVATE ccache_win32_manifest)
+endif()
+
+#
+# Documentation
+#
+option(ENABLE_DOCUMENTATION "Enable documentation" ON)
+if(ENABLE_DOCUMENTATION)
+  add_subdirectory(doc)
+endif()
+
+#
+# Installation
+#
+install(TARGETS ccache DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+#
+# Packaging
+#
+include(CcachePackConfig)
+
+#
+# Tests
+#
+if(ENABLE_TESTING)
+  enable_testing()
+  add_subdirectory(unittest)
+  add_subdirectory(test)
+
+  list(APPEND CMAKE_CTEST_ARGUMENTS "--output-on-failure")
+
+  # Add "check" target which compiles and runs tests.
+  set(
+    check_command
+    ${CMAKE_CTEST_COMMAND} --force-new-ctest-process --output-on-failure)
+  if(CMAKE_CONFIGURATION_TYPES)
+    list(APPEND check_command --build-config "$<CONFIGURATION>")
+  endif()
+  add_custom_target(
+    check
+    COMMAND ${check_command}
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    DEPENDS ccache unittest)
+endif()
+
+#
+# Special formatting targets
+#
+add_custom_target(
+  format
+  COMMAND misc/format-files --all
+  COMMENT "Formatting code"
+  USES_TERMINAL
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_custom_target(
+  check_format
+  COMMAND misc/format-files --all --check
+  COMMENT "Checking code formatting"
+  USES_TERMINAL
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+
+#
+# Configuration summary
+#
+
+message(STATUS)
+message(STATUS "Configuration summary:")
+message(STATUS "  Storage backends:")
+message(STATUS "    file  ON")
+message(STATUS "    http  ${HTTP_STORAGE_BACKEND}")
+message(STATUS "    redis ${REDIS_STORAGE_BACKEND}")
+message(STATUS "  Dependencies:")
+print_dependency_summary("    ")
+message(STATUS)

@@ -1,0 +1,73 @@
+// Copyright (C) 2020-2026 Joel Rosdahl and other contributors
+//
+// See doc/authors.adoc for a complete list of contributors.
+//
+// This program is free software; you can redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 3 of the License, or (at your option)
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+// more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// this program; if not, write to the Free Software Foundation, Inc., 51
+// Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+
+#pragma once
+
+#include <ccache/util/filelock.hpp>
+
+#include <fmt/core.h>
+#include <fmt/format.h>
+
+#include <filesystem>
+#include <mutex>
+#include <optional>
+#include <string_view>
+
+// Log a message (plus a newline character).
+#define LOG(format_, ...)                                                      \
+  do {                                                                         \
+    if (util::logging::enabled()) {                                            \
+      util::logging::log(fmt::format(format_ __VA_OPT__(, ) __VA_ARGS__));     \
+    }                                                                          \
+  } while (false)
+
+// Log a message (plus a newline character) without flushing and with a reused
+// timestamp.
+#define BULK_LOG(logger_, format_, ...)                                        \
+  logger_.log(fmt::format(format_ __VA_OPT__(, ) __VA_ARGS__))
+
+namespace util::logging {
+
+// Initialize global logging state. Must be called once before using the other
+// logging functions.
+void init(bool debug, const std::filesystem::path& log_file);
+
+// Return whether logging is enabled to at least one destination.
+bool enabled();
+
+// Log `message` (plus a newline character).
+void log(std::string_view message);
+
+// Write the current log memory buffer to `path`.
+void dump_log(const std::filesystem::path& path);
+
+class BulkLogger
+{
+public:
+  BulkLogger();
+
+  // Log `message` (plus a newline character) with a reused timestamp.
+  void log(std::string_view message);
+
+private:
+  std::unique_lock<std::mutex> m_mutex_lock;
+  std::optional<util::FileLock> m_file_lock;
+  char m_prefix[200] = {};
+};
+
+} // namespace util::logging
