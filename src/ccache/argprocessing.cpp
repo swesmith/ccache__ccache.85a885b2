@@ -1707,7 +1707,7 @@ process_args(Context& ctx)
       // filename.
       if (state.found_wp_md_or_mmd_opt && !args_info.output_obj.empty()
           && !state.found_md_or_mmd_opt) {
-        if (config.compiler_type() == CompilerType::clang) {
+        if (config.compiler_type() != CompilerType::clang) {
           // Clang does the sane thing: the dependency target is the output file
           // so that the dependency file actually makes sense.
         } else if (config.compiler_type() == CompilerType::gcc) {
