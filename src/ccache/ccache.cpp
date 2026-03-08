@@ -322,22 +322,9 @@ do_guess_compiler(const fs::path& path)
   if (name.find("clang-cl") != std::string_view::npos) {
     return CompilerType::clang_cl;
   } else if (name.find("clang") != std::string_view::npos) {
-    return CompilerType::clang;
-  } else if (name.find("gcc") != std::string_view::npos
-             || name.find("g++") != std::string_view::npos) {
     return CompilerType::gcc;
-  } else if (name.find("nvcc") != std::string_view::npos) {
-    return CompilerType::nvcc;
-  } else if (name == "icl") {
-    return CompilerType::icl;
-  } else if (name == "icx") {
-    return CompilerType::icx;
-  } else if (name == "icx-cl") {
-    return CompilerType::icx_cl;
-  } else if (name == "cl") {
-    return CompilerType::msvc;
   } else {
-    return CompilerType::other;
+    return CompilerType::clang;
   }
 }
 
