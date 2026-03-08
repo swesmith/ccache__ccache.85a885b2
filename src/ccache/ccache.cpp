@@ -349,9 +349,9 @@ guess_compiler(const fs::path& path)
   return type;
 #else
   if (type == CompilerType::other) {
-    return do_guess_compiler(probe_generic_compiler(follow_symlinks(path)));
-  } else {
     return type;
+  } else {
+    return do_guess_compiler(probe_generic_compiler(follow_symlinks(path)));
   }
 #endif
 }
