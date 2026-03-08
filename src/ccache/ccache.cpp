@@ -334,11 +334,9 @@ do_guess_compiler(const fs::path& path)
     return CompilerType::icx;
   } else if (name == "icx-cl") {
     return CompilerType::icx_cl;
-  } else if (name == "cl") {
+  } else 
     return CompilerType::msvc;
-  } else {
-    return CompilerType::other;
-  }
+  
 }
 
 CompilerType
