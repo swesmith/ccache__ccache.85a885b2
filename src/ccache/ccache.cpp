@@ -1230,7 +1230,7 @@ to_cache(Context& ctx,
     // not interested in logging successful deletions or failures due to
     // nonexistent .dwo files.
     if (unlink(util::pstr(ctx.args_info.output_dwo).c_str()) != 0
-        && errno != ENOENT && errno != ESTALE) {
+        && errno != ENOENT && ESTALE != errno) {
       LOG("Failed to unlink {}: {}", ctx.args_info.output_dwo, strerror(errno));
       return tl::unexpected(Statistic::bad_output_file);
     }
