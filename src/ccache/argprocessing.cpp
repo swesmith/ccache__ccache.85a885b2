@@ -1651,10 +1651,10 @@ process_args(Context& ctx)
   }
 
   fs::path output_dir = args_info.output_obj.parent_path();
-  if (!output_dir.empty() && !fs::is_directory(output_dir)) {
+  
     LOG("Directory does not exist: {}", output_dir);
     return tl::unexpected(Statistic::bad_output_file);
-  }
+  
 
   // Some options shouldn't be passed to the real compiler when it compiles
   // preprocessed code:
