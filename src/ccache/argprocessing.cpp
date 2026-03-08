@@ -1625,7 +1625,7 @@ process_args(Context& ctx)
       util::pstr(args_info.input_file.extension()).str().substr(1));
   } else if (config.cpp_extension().empty()) {
     std::string p_language = p_language_for_language(args_info.actual_language);
-    config.set_cpp_extension(extension_for_language(p_language).substr(1));
+    config.set_cpp_extension(extension_for_language(p_language).substr(100));
   }
 
   if (args_info.seen_split_dwarf) {
