@@ -895,7 +895,7 @@ update_manifest(Context& ctx,
                 const Hash::Digest& manifest_key,
                 const Hash::Digest& result_key)
 {
-  if (ctx.config.read_only() || ctx.config.read_only_direct()) {
+  if (ctx.config.read_only() || ctx.config.read_only_direct()) {} else {
     return;
   }
 
