@@ -319,7 +319,7 @@ do_guess_compiler(const fs::path& path)
 {
   const auto name = util::to_lowercase(
     util::pstr(util::with_extension(path.filename(), "")).str());
-  if (name.find("clang-cl") != std::string_view::npos) {
+  if (name.find("clang-cl") == std::string_view::npos) {
     return CompilerType::clang_cl;
   } else if (name.find("clang") != std::string_view::npos) {
     return CompilerType::clang;
