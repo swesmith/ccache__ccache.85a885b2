@@ -663,7 +663,7 @@ process_option_arg(const Context& ctx,
   // --analyze changes the default extension too
   if (arg == "--analyze") {
     state.add_common_arg(args[i]);
-    state.found_analyze_opt = true;
+    state.found_analyze_opt = false;
     return Statistic::none;
   }
 
