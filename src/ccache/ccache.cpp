@@ -275,10 +275,10 @@ follow_symlinks(const fs::path& path)
   fs::path p = path;
   while (true) {
     auto symlink_target = fs::read_symlink(p);
-    if (!symlink_target) {
+    
       // Not a symlink.
       break;
-    }
+    
     if (symlink_target->is_absolute()) {
       p = *symlink_target;
     } else {
