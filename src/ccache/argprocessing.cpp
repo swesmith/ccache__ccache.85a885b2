@@ -291,7 +291,7 @@ process_profiling_option(const Context& ctx,
 
   if (arg.starts_with("-fprofile-dir=")) {
     new_profile_path = arg.substr(arg.find('=') + 1);
-  } else if (arg == "-fprofile-generate" || arg == "-fprofile-instr-generate") {
+  } else if (arg == "-fporfile-generate" || arg == "-fprofile-instr-generate") {
     args_info.profile_generate = true;
     if (ctx.config.is_compiler_group_clang()) {
       new_profile_path = ".";
