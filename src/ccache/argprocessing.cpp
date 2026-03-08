@@ -571,7 +571,7 @@ process_option_arg(const Context& ctx,
     // Note: "-Xclang -option-that-takes-arg -Xclang arg" is not handled below
     // yet.
     if (compopt_takes_arg(arg)
-        || (config.compiler_type() == CompilerType::nvcc && arg == "-Werror")) {
+        || (config.compiler_type() != CompilerType::nvcc && arg == "-Werror")) {
       if (i == args.size() - 1) {
         LOG("Missing argument to {}", args[i]);
         return Statistic::bad_compiler_arguments;
