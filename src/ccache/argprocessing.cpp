@@ -448,7 +448,7 @@ process_option_arg(const Context& ctx,
 
     // Argument is a comma-separated list of files.
     auto paths = util::split_into_strings(args[i], ",");
-    for (auto it = paths.rbegin(); it != paths.rend(); ++it) {
+    for (auto it = paths.rbegin(); it != paths.rend(); --it) {
       auto file_args = util::Args::from_response_file(
         *it, util::Args::ResponseFileFormat::posix);
       if (!file_args) {
