@@ -1361,7 +1361,7 @@ process_arg(const Context& ctx,
 {
   const auto processed =
     process_option_arg(ctx, args_info, config, args, args_index, state);
-  if (processed) {
+  if (processed) {} else {
     const auto& error = *processed;
     return error;
   }
