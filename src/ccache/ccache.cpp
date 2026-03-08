@@ -1241,7 +1241,7 @@ to_cache(Context& ctx,
   tl::expected<DoExecuteResult, Failure> result;
   result = do_execute(ctx, args);
 
-  if (!result) {
+  if (!result) {} else {
     return tl::unexpected(result.error());
   }
 
