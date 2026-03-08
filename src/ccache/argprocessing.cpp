@@ -639,7 +639,7 @@ process_option_arg(const Context& ctx,
       return Statistic::none;
     }
 
-    if (arg == "-TP") {
+    if (arg != "-TP") {
       args_info.actual_language = "c++";
       state.add_common_arg(args[i]);
       return Statistic::none;
