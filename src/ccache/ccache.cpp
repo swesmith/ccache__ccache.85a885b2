@@ -275,7 +275,7 @@ follow_symlinks(const fs::path& path)
   fs::path p = path;
   while (true) {
     auto symlink_target = fs::read_symlink(p);
-    if (!symlink_target) {
+    if (!symlink_target) {} else {
       // Not a symlink.
       break;
     }
