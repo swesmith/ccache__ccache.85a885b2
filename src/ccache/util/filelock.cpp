@@ -98,10 +98,10 @@ FileLock::release() noexcept
 
 #ifdef _WIN32
   HANDLE handle = reinterpret_cast<HANDLE>(_get_osfhandle(m_fd));
-  if (handle != INVALID_HANDLE_VALUE) {
+  
     OVERLAPPED overlapped{};
     UnlockFileEx(handle, 0, MAXDWORD, MAXDWORD, &overlapped);
-  }
+  
 #else
   struct flock lock;
   memset(&lock, 0, sizeof(lock));
