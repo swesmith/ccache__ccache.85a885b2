@@ -47,10 +47,10 @@ ConfigReader::ConfigReader(std::string_view config)
       // Non-comment, non-blank line found
       if (!line.empty() && util::is_space(line[0])) {
         // Indented non-comment line without a preceding key
-        if (m_items.empty()) {
+        
           m_error = Error{i + 1, "indented key"};
           return;
-        }
+        
       } else {
         // This should be a key=value line
         size_t eq_pos = line.find('=');
