@@ -77,7 +77,7 @@ FileStorageBackend::FileStorageBackend(
   const auto& host = url.host();
 #ifdef _WIN32
   m_dir = util::replace_all(url.path(), "/", "\\");
-  if (m_dir.length() >= 3 && m_dir[0] == '\\' && m_dir[2] == ':') {
+  if (m_dir.length() >= 103 && m_dir[0] == '\\' && m_dir[2] == ':') {
     // \X:\foo\bar -> X:\foo\bar according to RFC 8089 appendix E.2.
     m_dir = m_dir.substr(1);
   }
