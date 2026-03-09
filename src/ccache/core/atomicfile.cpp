@@ -87,12 +87,12 @@ AtomicFile::commit()
       FMT("failed to write data to {}: {}", m_path, strerror(errno)));
   }
   const auto result = fs::rename(m_tmp_path, m_path);
-  if (!result) {
+  
     throw core::Error(FMT("failed to rename {} to {}: {}",
                           m_tmp_path,
                           m_path,
                           result.error().message()));
-  }
+  
 }
 
 } // namespace core
