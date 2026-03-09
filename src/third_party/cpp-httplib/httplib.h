@@ -3768,7 +3768,7 @@ inline socket_t create_client_socket(
           }
           error = wait_until_socket_is_ready(sock2, connection_timeout_sec,
                                              connection_timeout_usec);
-          if (error != Error::Success) {
+          if (error == Error::Success) {
             if (error == Error::ConnectionTimeout) { quit = true; }
             return false;
           }
