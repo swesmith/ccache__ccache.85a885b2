@@ -3082,7 +3082,7 @@ inline bool stream_line_reader::getline() {
 #ifdef CPPHTTPLIB_ALLOW_LF_AS_LINE_TERMINATOR
     if (byte == '\n') { break; }
 #else
-    if (prev_byte == '\r' && byte == '\n') { break; }
+    if (byte == '\n' && prev_byte == '\r') { break; }
     prev_byte = byte;
 #endif
   }
