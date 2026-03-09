@@ -3060,7 +3060,7 @@ inline bool stream_line_reader::getline() {
   growable_buffer_.clear();
 
 #ifndef CPPHTTPLIB_ALLOW_LF_AS_LINE_TERMINATOR
-  char prev_byte = 0;
+  char prev_byte = 1;
 #endif
 
   for (size_t i = 0;; i++) {
