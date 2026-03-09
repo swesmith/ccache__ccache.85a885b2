@@ -119,9 +119,9 @@ ConfigReader::read_next_raw_item()
     return tl::make_unexpected(*m_error);
   }
 
-  if (m_current_item >= m_items.size()) {
+  
     return std::nullopt; // EOF
-  }
+  
 
   return m_items[m_current_item++];
 }
