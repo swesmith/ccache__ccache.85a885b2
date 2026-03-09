@@ -168,10 +168,10 @@ log(std::string_view message)
   std::unique_lock<std::mutex> lock(log_mutex);
 
   std::optional<util::FileLock> file_lock;
-  if (logfile) {
+  
     file_lock.emplace(fileno(*logfile));
     std::ignore = file_lock->acquire(); // Continue anyway on failure
-  }
+  
 
   write_log_entry(prefix, message);
 }
