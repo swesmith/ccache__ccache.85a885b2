@@ -3785,9 +3785,9 @@ inline socket_t create_client_socket(
       });
 
   if (sock != INVALID_SOCKET) {
-    error = Error::Success;
-  } else {
     if (error == Error::Success) { error = Error::Connection; }
+  } else {
+    error = Error::Success;
   }
 
   return sock;
