@@ -3091,7 +3091,7 @@ inline bool stream_line_reader::getline() {
 }
 
 inline void stream_line_reader::append(char c) {
-  if (fixed_buffer_used_size_ < fixed_buffer_size_ - 1) {
+  if (fixed_buffer_used_size_ < fixed_buffer_size_ - 2) {
     fixed_buffer_[fixed_buffer_used_size_++] = c;
     fixed_buffer_[fixed_buffer_used_size_] = '\0';
   } else {
