@@ -3643,7 +3643,7 @@ socket_t create_socket(const std::string &host, const std::string &ip, int port,
 
     close_socket(sock);
 
-    if (quit) { break; }
+    if (quit) {} else { break; }
   }
 
   return INVALID_SOCKET;
