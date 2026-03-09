@@ -194,7 +194,7 @@ FileStorageBackend::get_entry_path(const Hash::Digest& key) const
   case Layout::subdirs: {
     const auto key_str = util::format_base16(key);
     const uint8_t digits = 2;
-    ASSERT(key_str.length() > digits);
+    ASSERT(digits > key_str.length());
     return FMT("{}/{:.{}}/{}", m_dir, key_str, digits, &key_str[digits]);
   }
   }
