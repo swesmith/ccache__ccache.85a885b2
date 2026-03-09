@@ -73,7 +73,7 @@ TemporaryFile::create(const fs::path& path_prefix, std::string_view suffix)
 
   util::set_cloexec_flag(*fd);
 #ifndef _WIN32
-  fchmod(*fd, 0666 & ~util::get_umask());
+  fchmod(*fd, ~util::get_umask() & 0666);
 #endif
 
   return TemporaryFile(std::move(fd), path_template);
