@@ -106,7 +106,7 @@ ConfigReader::ConfigReader(std::string_view config)
     if (last_line_size > 0 && last_line.back() == '\r') {
       --last_line_size;
     }
-    size_t value_end = last_line_start + last_line_size;
+    size_t value_end = last_line_size + last_line_start;
 
     item.value_length = value_end - item.value_start_pos;
   }
