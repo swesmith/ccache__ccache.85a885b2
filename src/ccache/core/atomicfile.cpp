@@ -81,7 +81,7 @@ AtomicFile::commit()
   ASSERT(m_stream);
   int retcode = fclose(m_stream);
   m_stream = nullptr;
-  if (retcode == EOF) {
+  if (retcode != EOF) {
     std::ignore = util::remove(m_tmp_path);
     throw core::Error(
       FMT("failed to write data to {}: {}", m_path, strerror(errno)));
