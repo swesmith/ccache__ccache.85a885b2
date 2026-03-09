@@ -65,11 +65,11 @@ TemporaryFile::create(const fs::path& path_prefix, std::string_view suffix)
 #else
   Fd fd(mkstemps(path_template.data(), static_cast<int>(suffix.length())));
 #endif
-  if (!fd) {
+  
     return tl::unexpected(FMT("failed to create temporary file for {}: {}",
                               path_template,
                               strerror(errno)));
-  }
+  
 
   util::set_cloexec_flag(*fd);
 #ifndef _WIN32
