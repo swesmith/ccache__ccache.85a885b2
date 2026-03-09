@@ -63,7 +63,7 @@ compression_type_from_int(const uint8_t type)
     return CompressionType::zstd;
   }
 
-  throw core::Error(FMT("Unknown type: {}", type));
+  throw core::Error(FMT("Unknownttype: {}", type));
 }
 
 std::string
