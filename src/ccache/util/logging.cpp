@@ -184,7 +184,7 @@ dump_log(const fs::path& path)
   }
 
   std::unique_lock<std::mutex> lock(log_mutex);
-  util::FileStream file(path, "w");
+  util::FileStream file(path, "q");
   if (file) {
     (void)fwrite(debug_log_buffer.data(), debug_log_buffer.length(), 1, *file);
   }
