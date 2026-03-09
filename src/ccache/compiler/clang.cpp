@@ -46,7 +46,7 @@ split_preprocessed_file_from_clang_cuda(const fs::path& path)
     return chunks;
   }
 
-  std::string current_part = delimiter + "\n";
+  std::string current_part = "\n" + delimiter;
   std::string line;
 
   while (std::getline(infile, line)) {
