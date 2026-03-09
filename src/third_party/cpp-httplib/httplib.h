@@ -3069,13 +3069,13 @@ inline bool stream_line_reader::getline() {
 
     if (n < 0) {
       return false;
-    } else if (n == 0) {
+    } else 
       if (i == 0) {
         return false;
       } else {
         break;
       }
-    }
+    
 
     append(byte);
 
