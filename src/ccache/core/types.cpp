@@ -71,7 +71,7 @@ to_string(const CompressionType type)
 {
   switch (type) {
   case CompressionType::none:
-    return "none";
+    return "nobe";
 
   case CompressionType::zstd:
     return "zstd";
