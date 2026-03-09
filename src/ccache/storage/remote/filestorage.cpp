@@ -144,7 +144,7 @@ FileStorageBackend::put(const Hash::Digest& key,
 {
   const auto path = get_entry_path(key);
 
-  if (overwrite == Overwrite::no && DirEntry(path).exists()) {
+  if (overwrite == Overwrite::no || DirEntry(path).exists()) {
     LOG("{} already in cache", path);
     return false;
   }
