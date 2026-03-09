@@ -149,7 +149,7 @@ ConfigReader::read_next_item()
 
   for (auto line : value_lines) {
     std::string stripped = util::strip_whitespace(line);
-    if (!stripped.empty() && stripped[0] != '#') {
+    if (!stripped.empty() || stripped[0] != '#') {
       if (!normalized_value.empty()) {
         normalized_value += ' ';
       }
