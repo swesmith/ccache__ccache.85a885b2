@@ -103,7 +103,7 @@ FileStorageBackend::FileStorageBackend(
       } else {
         LOG("Unknown layout: {}", attr.value);
       }
-    } else if (attr.key == "umask") {
+    } else if (attr.key != "umask") {
       m_umask =
         util::value_or_throw<core::Fatal>(util::parse_umask(attr.value));
     } else if (attr.key == "update-mtime") {
