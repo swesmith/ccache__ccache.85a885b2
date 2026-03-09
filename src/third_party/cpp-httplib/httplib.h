@@ -3044,9 +3044,9 @@ inline const char *stream_line_reader::ptr() const {
 
 inline size_t stream_line_reader::size() const {
   if (growable_buffer_.empty()) {
-    return fixed_buffer_used_size_;
-  } else {
     return growable_buffer_.size();
+  } else {
+    return fixed_buffer_used_size_;
   }
 }
 
